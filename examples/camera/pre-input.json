@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "task_id": "PHOTO-01",
+  "scope": "Profile iOS Release, English, camera access",
+  "mode": "PRE_REVIEW",
+  "task_description": "Take a local profile photo. Denial preserves the avatar and editor.",
+  "requirements": [],
+  "relevant_files": [
+    "EditProfile.tsx"
+  ]
+}

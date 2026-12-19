@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "task_id": "PHOTO-01",
+  "scope": "Profile iOS Release, English, camera access",
+  "mode": "POST_REVIEW",
+  "snapshot": "R3",
+  "status": "COMPLETED",
+  "additional_requirements": [],
+  "additional_criteria": [],
+  "additional_sources": [],
+  "verified_source_ids": [
+    "AV",
+    "AR",
+    "CAMKEY"
+  ],
+  "evidence": [
+    {
+      "id": "STATIC",
+      "kind": "STATIC",
+      "snapshot": "R3",
+      "location": "EditProfile.tsx:42",
+      "observation": "Local avatar capture waits for authorization. No upload."
+    },
+    {
+      "id": "BUILD",
+      "kind": "BUILD",
+      "snapshot": "R3",
+      "location": "Profile.app/Info.plist",
+      "observation": "NSCameraUsageDescription = Use the camera to take a photo for your profile."
+    },
+    {
+      "id": "RUNTIME",
+      "kind": "RUNTIME",
+      "snapshot": "R3",
+      "location": "Synthetic device log R3",
+      "observation": "Grant and confirmation updated the avatar. Denial and repeat denial prevented capture and preserved editing and avatar."
+    }
+  ],
+  "results": [
+    {
+      "criterion_id": "CAM-01",
+      "outcome": "MET",
+      "reason": "The camera target contains the key",
+      "evidence_ids": [
+        "STATIC",
+        "BUILD"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-02",
+      "outcome": "MET",
+      "reason": "The message describes local profile capture",
+      "evidence_ids": [
+        "STATIC",
+        "BUILD"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-03",
+      "outcome": "MET",
+      "reason": "Both denial paths prevent capture",
+      "evidence_ids": [
+        "STATIC",
+        "RUNTIME"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "FLOW-01",
+      "outcome": "MET",
+      "reason": "Confirmation and denial match the story",
+      "evidence_ids": [
+        "RUNTIME"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    }
+  ],
+  "verdict": "PASS"
+}

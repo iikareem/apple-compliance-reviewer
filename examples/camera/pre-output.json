@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "task_id": "PHOTO-01",
+  "scope": "Profile iOS Release, English, camera access",
+  "mode": "PRE_REVIEW",
+  "status": "COMPLETED",
+  "requirements": [
+    {
+      "id": "REQ-CAM-01",
+      "category": "camera",
+      "kind": "PLATFORM",
+      "description": "Camera use requires NSCameraUsageDescription",
+      "source_ids": [
+        "CAMKEY"
+      ]
+    },
+    {
+      "id": "REQ-CAM-02",
+      "category": "camera",
+      "kind": "APP_REVIEW",
+      "description": "Explain the camera purpose accurately",
+      "source_ids": [
+        "AR"
+      ]
+    },
+    {
+      "id": "REQ-CAM-03",
+      "category": "camera",
+      "kind": "PLATFORM",
+      "description": "Only capture after authorization",
+      "source_ids": [
+        "AV"
+      ]
+    },
+    {
+      "id": "REQ-FLOW-01",
+      "category": "camera",
+      "kind": "PRODUCT",
+      "description": "Update on confirmation and preserve editor on denial",
+      "source_ids": []
+    }
+  ],
+  "criteria": [
+    {
+      "id": "CAM-01",
+      "requirement_id": "REQ-CAM-01",
+      "expectation": "Camera use requires NSCameraUsageDescription",
+      "required_evidence": [
+        "STATIC",
+        "BUILD"
+      ],
+      "tests": [
+        "Inspect the effective plist of the target using the camera"
+      ]
+    },
+    {
+      "id": "CAM-02",
+      "requirement_id": "REQ-CAM-02",
+      "expectation": "Explain the camera purpose accurately",
+      "required_evidence": [
+        "STATIC",
+        "BUILD"
+      ],
+      "tests": [
+        "Compare the English message with actual use"
+      ]
+    },
+    {
+      "id": "CAM-03",
+      "requirement_id": "REQ-CAM-03",
+      "expectation": "Only capture after authorization",
+      "required_evidence": [
+        "STATIC",
+        "RUNTIME"
+      ],
+      "tests": [
+        "Exercise grant, denial and repeat denial"
+      ]
+    },
+    {
+      "id": "FLOW-01",
+      "requirement_id": "REQ-FLOW-01",
+      "expectation": "Update on confirmation and preserve editor on denial",
+      "required_evidence": [
+        "RUNTIME"
+      ],
+      "tests": [
+        "Confirm a photo and repeat with permission denied"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "AV",
+      "url": "https://developer.apple.com/documentation/avfoundation/requesting-authorization-to-capture-and-save-media",
+      "section": "Verify and request authorization for capture",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "AR",
+      "url": "https://developer.apple.com/app-store/review/guidelines/#privacy",
+      "section": "5.1.1(ii)",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "CAMKEY",
+      "url": "https://developer.apple.com/documentation/bundleresources/information-property-list/nscamerausagedescription",
+      "section": "Discussion",
+      "retrieved_on": "2026-12-19"
+    }
+  ],
+  "risks": [
+    "Generated plist values can differ from source"
+  ],
+  "missing_information": []
+}
