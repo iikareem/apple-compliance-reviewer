@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apple-review.invalid/v1/error.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "status": {
+      "const": "ERROR"
+    },
+    "code": {
+      "enum": [
+        "INVALID_INPUT",
+        "INVALID_OUTPUT",
+        "UNSUPPORTED_MODE",
+        "TOOL_UNAVAILABLE",
+        "EXECUTION_FAILED"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "code",
+    "message"
+  ],
+  "additionalProperties": false
+}

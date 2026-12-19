@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apple-review.invalid/v1/post-review-output.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "const": "POST_REVIEW"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "status": {
+      "const": "COMPLETED"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "additional_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "shared.schema.json#/$defs/requirement"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "additional_criteria": {
+      "type": "array",
+      "items": {
+        "$ref": "shared.schema.json#/$defs/criterion"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "verified_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "additional_sources": {
+      "type": "array",
+      "items": {
+        "$ref": "shared.schema.json#/$defs/source"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "shared.schema.json#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "shared.schema.json#/$defs/result"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNVERIFIED"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "task_id",
+    "scope",
+    "status",
+    "snapshot",
+    "additional_requirements",
+    "additional_criteria",
+    "verified_source_ids",
+    "additional_sources",
+    "evidence",
+    "results",
+    "verdict"
+  ],
+  "additionalProperties": false
+}

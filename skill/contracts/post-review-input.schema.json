@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apple-review.invalid/v1/post-review-input.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "const": "POST_REVIEW"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "task_description": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "base_snapshot": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "changed_files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "test_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "shared.schema.json#/$defs/evidence"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "pre_review": {
+      "oneOf": [
+        {
+          "$ref": "pre-review-output.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "absence_reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "absence_reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "mode",
+    "task_id",
+    "scope",
+    "task_description",
+    "snapshot",
+    "base_snapshot",
+    "changed_files",
+    "test_evidence",
+    "pre_review"
+  ],
+  "additionalProperties": false
+}
