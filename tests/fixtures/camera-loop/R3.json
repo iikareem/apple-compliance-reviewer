@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "task_id": "PHOTO-01",
+  "mode": "POST_REVIEW",
+  "scope": "Profile iOS Release, English, camera access",
+  "snapshot": "R3",
+  "status": "COMPLETED",
+  "additional_requirements": [],
+  "additional_sources": [],
+  "additional_criteria": [],
+  "verified_source_ids": [
+    "KEY",
+    "AUTH",
+    "HIG",
+    "REVIEW",
+    "DATA",
+    "VOICE"
+  ],
+  "evidence": [
+    {
+      "id": "DEVICE",
+      "kind": "RUNTIME",
+      "snapshot": "R3",
+      "location": "device.txt",
+      "observation": "English iPhone. Editor opens without prompt. Take photo prompts once: Use the camera to take a photo for your profile. Grant starts capture. Cancel preserves avatar. Confirm changes local avatar. Fresh permission reset: denial, revisit, restricted and revoked access each start no capture, preserve avatar and unsaved text and allow editing. VoiceOver announced Take photo, button, and returned to editing on denial. Delayed authorization tests showed no capture before grant. Reopening retained the confirmed avatar. Removing it deleted the local file. No pressure or extra permissions. Network trace during capture, save and reopen showed zero outbound requests."
+    },
+    {
+      "id": "CAM",
+      "snapshot": "R3",
+      "kind": "STATIC",
+      "location": "project/Camera.swift",
+      "observation": "EditProfile.tsx calls Camera.capture on tap. It awaits undecided video access and rechecks authorization before in-memory still capture."
+    },
+    {
+      "id": "LOCAL",
+      "snapshot": "R3",
+      "kind": "STATIC",
+      "location": "project/Avatar.swift",
+      "observation": "EditProfile.tsx requires confirmation. Avatar writes or removes a private local file without SDKs or backup. Privacy.md discloses use, retention, deletion and revocation in Settings and the listing."
+    },
+    {
+      "id": "KEYSRC",
+      "snapshot": "R3",
+      "kind": "STATIC",
+      "location": "project/Info.plist",
+      "observation": "Camera usage text matches the built app."
+    },
+    {
+      "id": "APP",
+      "snapshot": "R3",
+      "kind": "BUILD",
+      "location": "Release/Profile.app/Info.plist",
+      "observation": "R3 Profile Release iphoneos matches settings.json and org.example.profile. English uses the base NSCameraUsageDescription “Use the camera to take a photo for your profile.”"
+    }
+  ],
+  "results": [
+    {
+      "criterion_id": "CAM-01",
+      "outcome": "MET",
+      "reason": "Direct capture has a resolved usage string in the matching build.",
+      "evidence_ids": [
+        "CAM",
+        "KEYSRC",
+        "APP"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-02",
+      "outcome": "MET",
+      "reason": "The English prompt matches the built text and accurately describes the sole profile photo use.",
+      "evidence_ids": [
+        "CAM",
+        "LOCAL",
+        "APP",
+        "DEVICE"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-03",
+      "outcome": "MET",
+      "reason": "Capture waited for grant and stayed blocked after denial, restriction and revocation.",
+      "evidence_ids": [
+        "CAM",
+        "DEVICE"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-04",
+      "outcome": "MET",
+      "reason": "Only camera access was requested. Users could decline and keep the avatar without pressure.",
+      "evidence_ids": [
+        "CAM",
+        "LOCAL",
+        "DEVICE"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-UX",
+      "outcome": "MET",
+      "reason": "The prompt followed Take photo.",
+      "evidence_ids": [
+        "DEVICE"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "FLOW-01",
+      "outcome": "MET",
+      "reason": "Confirmed photos persisted. Denial preserved the avatar, edits and usable editor.",
+      "evidence_ids": [
+        "CAM",
+        "LOCAL",
+        "DEVICE"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "DATA-01",
+      "outcome": "MET",
+      "reason": "Local retention and deletion match policy. No data left the device, so this feature adds no collection disclosure.",
+      "evidence_ids": [
+        "LOCAL",
+        "DEVICE"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "UI-01",
+      "outcome": "MET",
+      "reason": "VoiceOver announced Take photo as a button and returned to editing after denial.",
+      "evidence_ids": [
+        "DEVICE"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    }
+  ],
+  "verdict": "PASS"
+}

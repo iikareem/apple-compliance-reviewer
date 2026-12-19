@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "mode": "POST_REVIEW",
+  "task_id": "PHOTO-01",
+  "scope": "Profile iOS Release, English, camera access",
+  "snapshot": "R1",
+  "status": "COMPLETED",
+  "additional_requirements": [],
+  "additional_criteria": [],
+  "additional_sources": [],
+  "verified_source_ids": [
+    "KEY",
+    "AUTH",
+    "HIG",
+    "REVIEW",
+    "DATA",
+    "VOICE"
+  ],
+  "evidence": [
+    {
+      "id": "UI",
+      "location": "project/EditProfile.tsx:3-10",
+      "observation": "Take photo invokes NativeModules.Camera.capture on press. Only a confirmed photo changes the avatar.",
+      "kind": "STATIC",
+      "snapshot": "R1"
+    },
+    {
+      "id": "AV",
+      "location": "project/Camera.swift:4-10",
+      "observation": "The bridge awaits undecided video permission, returns nil on refusal and rechecks authorization before in-memory still capture. No Photos, audio or upload path.",
+      "kind": "STATIC",
+      "snapshot": "R1"
+    },
+    {
+      "id": "CFG",
+      "location": "settings.json",
+      "observation": "Profile Release iphoneos matches the supplied app path and bundle ID. Neither settings nor project/Info.plist provides the camera key.",
+      "kind": "STATIC",
+      "snapshot": "R1"
+    },
+    {
+      "id": "APP",
+      "location": "Release/Profile.app/Info.plist",
+      "observation": "The R1 Profile Release permission check reports NSCameraUsageDescription MISSING. The bundle has no English override.",
+      "kind": "BUILD",
+      "snapshot": "R1"
+    }
+  ],
+  "results": [
+    {
+      "criterion_id": "CAM-01",
+      "evidence_ids": [
+        "UI",
+        "AV",
+        "CFG",
+        "APP"
+      ],
+      "reason": "The Release plist lacks the key required for direct camera access. Apple documents termination risk when requesting access without it.",
+      "missing_evidence": [],
+      "recommended_fix": "Add NSCameraUsageDescription to the Profile target and verify the rebuilt Release plist.",
+      "outcome": "VIOLATED"
+    },
+    {
+      "criterion_id": "CAM-02",
+      "evidence_ids": [
+        "UI",
+        "AV",
+        "APP"
+      ],
+      "reason": "The missing key leaves no resolved English wording to compare with local avatar use.",
+      "missing_evidence": [
+        "Check the corrected Release plist and English localization against the first English device prompt and actual photo use."
+      ],
+      "recommended_fix": null,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "criterion_id": "CAM-03",
+      "evidence_ids": [
+        "AV",
+        "APP"
+      ],
+      "reason": "The guards await permission and exclude unauthorized capture. The missing key blocks the first request.",
+      "missing_evidence": [
+        "Run delayed grant and denial tests plus device grant, denial, retry, restriction and Settings revocation checks on a corrected build."
+      ],
+      "recommended_fix": null,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "criterion_id": "CAM-04",
+      "evidence_ids": [
+        "UI",
+        "AV",
+        "APP"
+      ],
+      "reason": "Only video permission is requested and refusal skips the update. Device behavior remains untested.",
+      "missing_evidence": [
+        "Record both choices, retained avatar option, retry behavior and any other prompts."
+      ],
+      "recommended_fix": null,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "criterion_id": "CAM-UX",
+      "evidence_ids": [
+        "UI",
+        "AV",
+        "APP"
+      ],
+      "reason": "The handler starts on press, but the missing key prevents observing normal prompt timing.",
+      "missing_evidence": [
+        "Record an undecided launch through editor entry and camera selection after correction."
+      ],
+      "recommended_fix": null,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "criterion_id": "FLOW-01",
+      "evidence_ids": [
+        "UI",
+        "AV",
+        "APP"
+      ],
+      "reason": "The code updates the local avatar only after confirmation. The missing key blocks verification of successful capture and denial behavior.",
+      "missing_evidence": [
+        "Verify capture and reopen, then deny with an existing avatar and unsaved edits and confirm editing continues on the corrected build."
+      ],
+      "recommended_fix": null,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "criterion_id": "DATA-01",
+      "evidence_ids": [
+        "UI",
+        "AV"
+      ],
+      "reason": "On-device use alone needs no collection declaration. Policy coverage and runtime transfers remain unchecked.",
+      "missing_evidence": [
+        "Compare the privacy policy with local retention and deletion. Trace capture and save traffic for images and derivatives."
+      ],
+      "recommended_fix": null,
+      "outcome": "UNKNOWN"
+    },
+    {
+      "criterion_id": "UI-01",
+      "evidence_ids": [
+        "UI"
+      ],
+      "reason": "The visible title alone cannot establish spoken output or focus recovery.",
+      "missing_evidence": [
+        "Use VoiceOver to verify the announced action and editor navigation after denial."
+      ],
+      "recommended_fix": null,
+      "outcome": "UNKNOWN"
+    }
+  ],
+  "verdict": "FAIL"
+}

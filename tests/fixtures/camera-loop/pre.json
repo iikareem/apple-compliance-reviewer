@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "mode": "PRE_REVIEW",
+  "task_id": "PHOTO-01",
+  "scope": "Profile iOS Release, English, camera access",
+  "status": "COMPLETED",
+  "requirements": [
+    {
+      "id": "R-CAM-01",
+      "kind": "PLATFORM",
+      "category": "Configuration",
+      "source_ids": [
+        "KEY"
+      ],
+      "description": "Declare direct camera access."
+    },
+    {
+      "id": "R-CAM-02",
+      "kind": "APP_REVIEW",
+      "category": "Purpose",
+      "source_ids": [
+        "REVIEW"
+      ],
+      "description": "Explain data use clearly and completely under §5.1.1(ii)."
+    },
+    {
+      "id": "R-CAM-03",
+      "kind": "PLATFORM",
+      "category": "Authorization",
+      "source_ids": [
+        "AUTH"
+      ],
+      "description": "Obtain camera authorization before capture."
+    },
+    {
+      "id": "R-CAM-04",
+      "kind": "APP_REVIEW",
+      "category": "Access",
+      "source_ids": [
+        "REVIEW"
+      ],
+      "description": "Minimize access and respect permission choices under §5.1.1(iii)–(iv)."
+    },
+    {
+      "id": "R-CAM-UX",
+      "kind": "GUIDANCE",
+      "category": "Timing",
+      "source_ids": [
+        "HIG"
+      ],
+      "description": "Ask in context for optional capture."
+    },
+    {
+      "id": "R-FLOW-01",
+      "kind": "PRODUCT",
+      "category": "Profile",
+      "source_ids": [],
+      "description": "Take a local profile photo and preserve the avatar and editor on denial."
+    },
+    {
+      "id": "R-DATA-01",
+      "kind": "APP_REVIEW",
+      "category": "Disclosure",
+      "source_ids": [
+        "REVIEW",
+        "DATA"
+      ],
+      "description": "Keep privacy disclosures accurate under §5.1.1(i)."
+    },
+    {
+      "id": "R-UI-01",
+      "kind": "GUIDANCE",
+      "category": "Accessibility",
+      "source_ids": [
+        "VOICE"
+      ],
+      "description": "Label the camera action for VoiceOver."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "CAM-01",
+      "requirement_id": "R-CAM-01",
+      "expectation": "The Profile iOS Release app contains a resolved nonempty NSCameraUsageDescription string.",
+      "required_evidence": [
+        "STATIC",
+        "BUILD"
+      ],
+      "tests": [
+        "Trace EditProfile through the selected iOS wrapper to camera APIs.",
+        "Run check_permissions.py for camera with Profile Release settings and the matching built app. Verify build provenance and the resolved plist key."
+      ]
+    },
+    {
+      "id": "CAM-02",
+      "requirement_id": "R-CAM-02",
+      "expectation": "The English prompt accurately describes taking a photo for the local avatar.",
+      "required_evidence": [
+        "STATIC",
+        "BUILD",
+        "RUNTIME"
+      ],
+      "tests": [
+        "Compare actual storage and use with the built English override or base fallback.",
+        "Record the first English device prompt and compare its wording."
+      ]
+    },
+    {
+      "id": "CAM-03",
+      "requirement_id": "R-CAM-03",
+      "expectation": "Only authorized users can capture. Undecided requests wait for the response.",
+      "required_evidence": [
+        "STATIC",
+        "RUNTIME"
+      ],
+      "tests": [
+        "Inspect native video authorization and test delayed grants and denials with mocked states.",
+        "On device reset permission, grant and capture. Repeat with denial, retry, restrictions and revocation in Settings. Verify no capture without authorization."
+      ]
+    },
+    {
+      "id": "CAM-04",
+      "requirement_id": "R-CAM-04",
+      "expectation": "No unrelated permissions or forced consent. The existing avatar remains an option.",
+      "required_evidence": [
+        "STATIC",
+        "RUNTIME"
+      ],
+      "tests": [
+        "Review wrapper defaults and exercise both decisions. Check for microphone or Photos requests and coercive retry loops."
+      ]
+    },
+    {
+      "id": "CAM-UX",
+      "requirement_id": "R-CAM-UX",
+      "expectation": "The first prompt follows selection of the camera action.",
+      "required_evidence": [
+        "RUNTIME"
+      ],
+      "tests": [
+        "Start undecided, launch, open the editor and choose capture. Record when the prompt appears."
+      ]
+    },
+    {
+      "id": "FLOW-01",
+      "requirement_id": "R-FLOW-01",
+      "expectation": "Success updates the local avatar. Denial leaves the original avatar and usable editor intact.",
+      "required_evidence": [
+        "STATIC",
+        "RUNTIME"
+      ],
+      "tests": [
+        "Inspect writes and SDK transfers for local-only handling. Test successful capture and reopen the profile.",
+        "With an existing avatar and unsaved edits, deny access. Verify both remain and editing continues."
+      ]
+    },
+    {
+      "id": "DATA-01",
+      "requirement_id": "R-DATA-01",
+      "expectation": "Policy covers applicable use and retention. On-device processing alone needs no App Store collection declaration.",
+      "required_evidence": [
+        "STATIC",
+        "RUNTIME"
+      ],
+      "tests": [
+        "Compare storage, deletion and SDK paths with the privacy policy. Monitor network activity during capture and save. Reassess disclosures if images or derivatives leave the device."
+      ]
+    },
+    {
+      "id": "UI-01",
+      "requirement_id": "R-UI-01",
+      "expectation": "VoiceOver identifies the action and the editor remains reachable after denial.",
+      "required_evidence": [
+        "RUNTIME"
+      ],
+      "tests": [
+        "Navigate to capture using VoiceOver, listen to the label, activate it, decline and navigate back to editing."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "KEY",
+      "url": "https://developer.apple.com/documentation/bundleresources/information-property-list/nscamerausagedescription",
+      "section": "NSCameraUsageDescription — Discussion",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "AUTH",
+      "url": "https://developer.apple.com/documentation/avfoundation/requesting-authorization-to-capture-and-save-media",
+      "section": "Verify and request authorization for capture",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "HIG",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/privacy",
+      "section": "Requesting permission",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "REVIEW",
+      "url": "https://developer.apple.com/app-store/review/guidelines/#privacy",
+      "section": "5.1.1(i)–(iv) Data Collection and Storage",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "DATA",
+      "url": "https://developer.apple.com/app-store/app-privacy-details/",
+      "section": "You use location, device identifiers, and other sensitive data, but only on device, and the data is never sent to a server.",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "VOICE",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/voiceover",
+      "section": "Provide alternative labels for all key interface elements.",
+      "retrieved_on": "2026-12-19"
+    }
+  ],
+  "risks": [
+    "Missing usage text can terminate camera access or the app.",
+    "Assumes direct still capture without Photos storage, audio or upload. Revisit scope if SDK behavior differs."
+  ],
+  "missing_information": [
+    "EditProfile.tsx only defines initials. Native capture, storage, SDK behavior and privacy policy are unavailable.",
+    "Need Profile Release build settings, matching app, English localization and device results identified by build and permission state."
+  ]
+}

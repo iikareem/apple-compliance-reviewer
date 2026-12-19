@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "mode": "POST_REVIEW",
+  "task_id": "PHOTO-01",
+  "scope": "Profile iOS Release, English, camera access",
+  "snapshot": "R2",
+  "status": "COMPLETED",
+  "additional_requirements": [],
+  "additional_criteria": [],
+  "additional_sources": [],
+  "verified_source_ids": [
+    "KEY",
+    "AUTH",
+    "HIG",
+    "REVIEW",
+    "DATA",
+    "VOICE"
+  ],
+  "evidence": [
+    {
+      "id": "UI",
+      "location": "project/EditProfile.tsx:4-10",
+      "observation": "Take photo calls Camera.capture on press. Only a confirmed photo triggers setAvatar.",
+      "kind": "STATIC",
+      "snapshot": "R2"
+    },
+    {
+      "id": "CAM",
+      "location": "project/Camera.swift:4-10",
+      "observation": "Awaits undecided video access and rechecks authorization before still capture. No microphone, Photos or retry loop.",
+      "kind": "STATIC",
+      "snapshot": "R2"
+    },
+    {
+      "id": "APP",
+      "location": "Release/Profile.app/Info.plist",
+      "observation": "Profile Release iphoneos matches settings.json. Checker found NSCameraUsageDescription. English falls back to “Use the camera to take a photo for your profile.”",
+      "kind": "BUILD",
+      "snapshot": "R2"
+    },
+    {
+      "id": "FILE",
+      "location": "project/Avatar.swift:2-6",
+      "observation": "Confirmed image replaces private local file. Nil deletes it. No SDK transfer.",
+      "kind": "STATIC",
+      "snapshot": "R2"
+    },
+    {
+      "id": "POL",
+      "location": "project/Privacy.md:1",
+      "observation": "Policy describes local avatar use, retention, removal, revocation and no sharing.",
+      "kind": "STATIC",
+      "snapshot": "R2"
+    }
+  ],
+  "results": [
+    {
+      "criterion_id": "CAM-01",
+      "outcome": "MET",
+      "reason": "Direct camera access has a resolved, nonempty built purpose string.",
+      "evidence_ids": [
+        "UI",
+        "CAM",
+        "APP"
+      ],
+      "missing_evidence": [],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-02",
+      "outcome": "UNKNOWN",
+      "reason": "Built wording matches avatar use. R0 evidence cannot establish the R2 prompt.",
+      "evidence_ids": [
+        "APP",
+        "UI",
+        "FILE"
+      ],
+      "missing_evidence": [
+        "Record first English prompt on R2 Profile Release."
+      ],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-03",
+      "outcome": "UNKNOWN",
+      "reason": "Both authorization guards are present. Device behavior remains untested.",
+      "evidence_ids": [
+        "CAM"
+      ],
+      "missing_evidence": [
+        "R2 delayed grant and denial tests plus device capture, retry, restriction and revocation results."
+      ],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-04",
+      "outcome": "UNKNOWN",
+      "reason": "Optional video-only access appears limited to capture. Both decisions need testing.",
+      "evidence_ids": [
+        "UI",
+        "CAM"
+      ],
+      "missing_evidence": [
+        "R2 grant and denial traces checking retained avatar, unrelated prompts and coercive retries."
+      ],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "CAM-UX",
+      "outcome": "UNKNOWN",
+      "reason": "Press initiates access in code. Prompt timing is unobserved.",
+      "evidence_ids": [
+        "UI",
+        "CAM"
+      ],
+      "missing_evidence": [
+        "R2 undecided launch through editor and first camera press."
+      ],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "FLOW-01",
+      "outcome": "UNKNOWN",
+      "reason": "Denial skips writes. Persistence and editor continuity remain untested.",
+      "evidence_ids": [
+        "UI",
+        "CAM",
+        "FILE"
+      ],
+      "missing_evidence": [
+        "R2 capture, confirm and reopen plus denial with existing avatar, unsaved edits and continued editing."
+      ],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "DATA-01",
+      "outcome": "UNKNOWN",
+      "reason": "Policy matches local storage, which alone needs no collection declaration. Network behavior remains unverified.",
+      "evidence_ids": [
+        "FILE",
+        "POL",
+        "CAM"
+      ],
+      "missing_evidence": [
+        "R2 network trace during capture and save covering images and derivatives."
+      ],
+      "recommended_fix": null
+    },
+    {
+      "criterion_id": "UI-01",
+      "outcome": "UNKNOWN",
+      "reason": "Button has a title. Spoken label and focus recovery are unverified.",
+      "evidence_ids": [
+        "UI"
+      ],
+      "missing_evidence": [
+        "R2 VoiceOver recording of label, activation, denial and return to editing."
+      ],
+      "recommended_fix": null
+    }
+  ],
+  "verdict": "UNVERIFIED"
+}
