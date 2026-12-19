@@ -1,12 +1,30 @@
-# Apple Compliance Reviewer
+# Apple Compliance Reviewer: App Store review checks for React Native iOS apps
 
-**0.1.0-rc.1 · Team preview · [MIT](LICENSE)**
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Version](https://img.shields.io/badge/version-0.1.0--rc.1-orange.svg)
+![React Native](https://img.shields.io/badge/React%20Native-iOS-61dafb.svg)
+![Agents](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-8a2be2.svg)
 
-A reusable Skill for AI coding agents working on React Native apps for iOS. Before you code, it turns relevant Apple requirements into acceptance criteria. After you code, it checks the implementation against those criteria and reports what still needs evidence.
+**Catch App Store rejection risks while your AI coding agent builds the feature, not after App Review.**
+
+Apple Compliance Reviewer is an open-source agent Skill and subagent for React Native iOS apps. Before coding, it turns the relevant [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and Apple documentation into acceptance criteria. After coding, it checks the implementation against those criteria and returns a structured PASS, FAIL or UNVERIFIED verdict.
 
 Use it in a fresh agent session or with [Claude Code, Cursor or Codex](adapters/README.md). The reviewer recommends changes. Your development agent makes them.
 
-[Quick start](#quick-start) · [First review](#first-review) · [Coverage](COVERAGE.md) · [Benchmarks](#cross-agent-benchmark) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [First review](#first-review) · [Coverage](COVERAGE.md) · [Benchmarks](#cross-agent-benchmark) · [FAQ](#faq) · [Contributing](CONTRIBUTING.md)
+
+## What it checks
+
+Common causes of App Store rejection in React Native apps:
+
+- **Missing permission purpose strings** in `Info.plist`, such as `NSCameraUsageDescription`, `NSMicrophoneUsageDescription`, location, photos, contacts and Bluetooth (Guideline 5.1.1)
+- **Privacy manifests** (`PrivacyInfo.xcprivacy`), required reason APIs, third-party SDK manifests and App Tracking Transparency consistency (Guidelines 5.1.1 and 5.1.2)
+- **Sign in with Apple** when you offer third-party login, and **in-app account deletion** (Guidelines 4.8 and 5.1.1(v))
+- **In-app purchases and subscriptions**, including external payment exceptions (Guideline 3.1)
+- **Accessibility**: VoiceOver labels, Dynamic Type and navigation behavior
+- **Submission readiness**: demo accounts, review notes and app completeness (Guideline 2.1)
+
+Each check requires evidence such as built artifacts, source files or test results. A library match alone is never treated as proof.
 
 ## What a review looks like
 
@@ -129,6 +147,23 @@ Extract each ZIP into a separate directory. To verify both archives on macOS, ru
 | Narration or Markdown around JSON | Reject the response. Request one raw JSON correction. Try [selected materials](adapters/README.md) in a new run if needed. |
 | No app artifact or current Apple source | Request the missing evidence. Keep unresolved mandatory checks UNVERIFIED. |
 | VALID_PAIR with FAIL | Review the findings, fix confirmed blockers outside the reviewer and check a fresh snapshot. |
+
+## FAQ
+
+**Does a PASS guarantee App Store approval?**
+No. A PASS means every mandatory check in scope has supporting evidence. App Review decisions remain Apple's.
+
+**Does it work with Expo?**
+Expo has not been tested specifically yet. The reviewer inspects the native iOS project and built artifacts, so for Expo managed apps, run a prebuild or provide the built app so that the effective `Info.plist`, entitlements and privacy manifests can be inspected.
+
+**Which AI agents are supported?**
+The Skill is plain Markdown, JSON Schema and Python, so any agent that can read files and run scripts can use it. It has been [benchmarked](#cross-agent-benchmark) on Claude Code, Cursor Agent and Codex CLI.
+
+**Does it modify my app?**
+No. The reviewer is read-only. It reports findings, and your development agent applies the fixes.
+
+**Is this an Apple product?**
+No. This is an independent community project and is not affiliated with or endorsed by Apple.
 
 ## Contributing and licensing
 
