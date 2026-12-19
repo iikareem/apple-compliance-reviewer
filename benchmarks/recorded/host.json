@@ -1,0 +1,134 @@
+{
+  "discovery": {
+    "kind": "STATIC",
+    "mode": "PRE_REVIEW",
+    "focused_topics": [
+      "camera",
+      "configuration",
+      "location",
+      "microphone",
+      "photo_picker",
+      "photos",
+      "typography"
+    ],
+    "project_topics": [
+      "accessibility",
+      "camera",
+      "configuration",
+      "location",
+      "microphone",
+      "photo_picker",
+      "photos",
+      "privacy",
+      "typography"
+    ],
+    "candidate_checks": [
+      "camera",
+      "location",
+      "microphone",
+      "photos",
+      "typography"
+    ],
+    "signals": [
+      {
+        "location": "package.json",
+        "topic": "camera",
+        "signal": "dependencies/react-native-image-picker"
+      },
+      {
+        "location": "ios/Podfile.lock",
+        "topic": "privacy",
+        "signal": "Podfile.lock"
+      },
+      {
+        "location": "ios/example/Info.plist",
+        "topic": "configuration",
+        "signal": "source_plist"
+      },
+      {
+        "location": "ios/example/Info.plist",
+        "topic": "camera",
+        "signal": "NSCameraUsageDescription"
+      },
+      {
+        "location": "ios/example/Info.plist",
+        "topic": "location",
+        "signal": "NSLocationWhenInUseUsageDescription"
+      },
+      {
+        "location": "ios/example/Info.plist",
+        "topic": "microphone",
+        "signal": "NSMicrophoneUsageDescription"
+      },
+      {
+        "location": "ios/example/Info.plist",
+        "topic": "photos",
+        "signal": "NSPhotoLibraryUsageDescription"
+      },
+      {
+        "location": "ios/example/PrivacyInfo.xcprivacy",
+        "topic": "privacy",
+        "signal": "privacy_manifest"
+      },
+      {
+        "location": "ios/exampleTests/Info.plist",
+        "topic": "configuration",
+        "signal": "source_plist"
+      },
+      {
+        "location": "ios/exampleTests/exampleTests.m",
+        "topic": "accessibility",
+        "signal": "accessibilityLabel",
+        "line": 51
+      },
+      {
+        "location": "src/App.tsx",
+        "topic": "camera",
+        "signal": "launchCamera",
+        "line": 37
+      },
+      {
+        "location": "src/App.tsx",
+        "topic": "photo_picker",
+        "signal": "launchImageLibrary",
+        "line": 39
+      },
+      {
+        "location": "src/App.tsx",
+        "topic": "typography",
+        "signal": "fontSize",
+        "line": 97
+      },
+      {
+        "location": "src/components/DemoButton.tsx",
+        "topic": "accessibility",
+        "signal": "Pressable",
+        "line": 2
+      },
+      {
+        "location": "src/components/DemoTitle.tsx",
+        "topic": "typography",
+        "signal": "fontSize",
+        "line": 30
+      }
+    ],
+    "issues": []
+  },
+  "permission": {
+    "permission": "camera",
+    "key": "NSCameraUsageDescription",
+    "static": {
+      "kind": "STATIC",
+      "source_key": "UNRESOLVED"
+    },
+    "selection": "NO_SETTINGS",
+    "build": null
+  },
+  "evidence": "Verified example/src/App.tsx:37 calls launchCamera. The example target selects example/Info.plist. No built artifact.",
+  "source": {
+    "url": "https://developer.apple.com/documentation/avfoundation/requesting-authorization-to-capture-and-save-media",
+    "section": "Configure access alerts",
+    "retrieved_on": "2026-12-19",
+    "observation": "Camera use requires NSCameraUsageDescription."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "mode": "PRE_REVIEW",
+  "task_id": "PROFILE",
+  "scope": "iOS example Release, camera key only",
+  "task_description": "Maintain direct photo capture in the example. Plan verification of NSCameraUsageDescription only.",
+  "requirements": [],
+  "relevant_files": [
+    "src/App.tsx",
+    "ios/example/Info.plist"
+  ]
+}
