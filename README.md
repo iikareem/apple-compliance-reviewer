@@ -26,6 +26,31 @@ Common causes of App Store rejection in React Native apps:
 
 Each check requires evidence such as built artifacts, source files or test results. A library match alone is never treated as proof.
 
+## How it works
+
+```text
+ Development agent                          Reviewer (read-only)
+ -----------------                          --------------------
+ 1. Task: "Add a Take photo button"
+        |
+        |--- PRE_REVIEW request ---------->  Plan the checks
+        |                                    (criteria + tests, no verdict)
+        |<------------- plan --------------
+        |
+ 2. Implement and test
+        |
+        |--- POST_REVIEW request --------->  Check code and evidence
+        |    (snapshot + evidence + plan)    against the plan
+        |<------------ verdict ------------
+        |
+ 3. Act on the verdict
+      FAIL        ->  fix the blocker, review again
+      UNVERIFIED  ->  add the missing evidence, review again
+      PASS        ->  done for this scope
+```
+
+`validate.py` checks every request and response. Invalid output never counts as a review.
+
 ## What a review looks like
 
 Suppose you add a **Take photo** button to the profile editor. In `PRE_REVIEW`, the reviewer identifies the required camera purpose string and plans tests for permission approval and denial. In `POST_REVIEW`, the same feature can get three different verdicts.
