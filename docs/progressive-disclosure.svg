@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img"><title>Progressive disclosure</title><desc>A profile photo review shows how the reviewer decides what to load next.</desc>
+<rect x="0" y="0" width="1200" height="1040" rx="0" fill="#f3f6fb" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="180" rx="0" fill="#102541" stroke="none" stroke-width="2"/>
+<text x="60" y="50" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#80e6ce">APPLE COMPLIANCE REVIEWER</text>
+<text x="1140" y="50" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#cbd9ef">REACT NATIVE   /   iOS</text>
+<text x="58" y="109" font-family="Arial,sans-serif" font-size="49" font-weight="700" text-anchor="start" fill="#ffffff">Progressive disclosure</text>
+<text x="60" y="151" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#d0ddef">A profile photo review shows how the reviewer decides what to load next.</text>
+<path d="M96 274V879" fill="none" stroke="#b2bee6" stroke-width="4" stroke-linecap="round"/>
+<rect x="151" y="218" width="994" height="106" rx="17" fill="#ffffff" stroke="#dae4f1" stroke-width="2"/>
+<circle cx="96" cy="271" r="31" fill="#284bba"/>
+<text x="96" y="279" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="182" y="260" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#132743">Discover the Skill</text>
+<text x="182" y="297" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Match the request to the Skill description.</text>
+<text x="1114" y="279" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" text-anchor="end" fill="#284bba">React Native on iOS</text>
+<rect x="151" y="341" width="994" height="106" rx="17" fill="#ffffff" stroke="#dae4f1" stroke-width="2"/>
+<circle cx="96" cy="394" r="31" fill="#284bba"/>
+<text x="96" y="402" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="182" y="383" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#132743">Read SKILL.md</text>
+<text x="182" y="420" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Validate the request and its explicit mode.</text>
+<text x="1114" y="402" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" text-anchor="end" fill="#284bba">POST_REVIEW</text>
+<rect x="151" y="464" width="994" height="106" rx="17" fill="#ffffff" stroke="#dae4f1" stroke-width="2"/>
+<circle cx="96" cy="517" r="31" fill="#284bba"/>
+<text x="96" y="525" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="182" y="506" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#132743">Open one workflow</text>
+<text x="182" y="543" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Use the verification steps for this mode.</text>
+<text x="1114" y="525" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" text-anchor="end" fill="#284bba">post-review.md</text>
+<rect x="151" y="587" width="994" height="106" rx="17" fill="#ffffff" stroke="#dae4f1" stroke-width="2"/>
+<circle cx="96" cy="640" r="31" fill="#284bba"/>
+<text x="96" y="648" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="182" y="629" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#132743">Select the topic</text>
+<text x="182" y="666" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Trace the changed screen to camera use.</text>
+<text x="1114" y="648" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" text-anchor="end" fill="#284bba">permissions.md</text>
+<rect x="151" y="710" width="994" height="106" rx="17" fill="#ffffff" stroke="#dae4f1" stroke-width="2"/>
+<circle cx="96" cy="763" r="31" fill="#284bba"/>
+<text x="96" y="771" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="182" y="752" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#132743">Verify the rule</text>
+<text x="182" y="789" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Read the applicable Apple documentation.</text>
+<text x="1114" y="771" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" text-anchor="end" fill="#284bba">AVFoundation</text>
+<rect x="151" y="833" width="994" height="106" rx="17" fill="#d9f5ec" stroke="#b2ded2" stroke-width="2"/>
+<circle cx="96" cy="886" r="31" fill="#007464"/>
+<text x="96" y="894" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">6</text>
+<text x="182" y="875" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="start" fill="#132743">Expand only if needed</text>
+<text x="182" y="912" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">A new upload introduces a privacy check.</text>
+<text x="1114" y="894" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" text-anchor="end" fill="#007464">+ privacy.md</text>
+<text x="600" y="995" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#41556d">The payment guide stays closed unless the change also affects purchases.</text>
+</svg>

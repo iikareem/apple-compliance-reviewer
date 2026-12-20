@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img"><title>From evidence to a verdict</title><desc>Example requirement: the app must obtain camera authorization before capture.</desc>
+<rect x="0" y="0" width="1200" height="1040" rx="0" fill="#f3f6fb" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="180" rx="0" fill="#102541" stroke="none" stroke-width="2"/>
+<text x="60" y="50" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#80e6ce">APPLE COMPLIANCE REVIEWER</text>
+<text x="1140" y="50" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#cbd9ef">REACT NATIVE   /   iOS</text>
+<text x="58" y="109" font-family="Arial,sans-serif" font-size="49" font-weight="700" text-anchor="start" fill="#ffffff">From evidence to a verdict</text>
+<text x="60" y="151" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#d0ddef">Example requirement: the app must obtain camera authorization before capture.</text>
+<rect x="48" y="228" width="352" height="199" rx="20" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<text x="74" y="273" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="700" text-anchor="start" fill="#284bba">STATIC</text>
+<text x="74" y="321" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#132743">Source code</text>
+<text x="74" y="362" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#41556d">Trace the button to</text>
+<text x="74" y="394" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#41556d">the native camera API.</text>
+<rect x="424" y="228" width="352" height="199" rx="20" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<text x="450" y="273" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="700" text-anchor="start" fill="#7042ad">BUILD</text>
+<text x="450" y="321" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#132743">Built app</text>
+<text x="450" y="362" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#41556d">Inspect the selected</text>
+<text x="450" y="394" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#41556d">target’s Info.plist.</text>
+<rect x="800" y="228" width="352" height="199" rx="20" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<text x="826" y="273" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="700" text-anchor="start" fill="#007464">RUNTIME</text>
+<text x="826" y="321" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#132743">Device test</text>
+<text x="826" y="362" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#41556d">Test grant, denial and</text>
+<text x="826" y="394" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#41556d">revocation on this build.</text>
+<path d="M224 428v36H976v-36M600 428v71m-9-10 9 10 9-10" fill="none" stroke="#b3c2da" stroke-width="4" stroke-linecap="round"/>
+<rect x="116" y="507" width="968" height="115" rx="20" fill="#102541" stroke="none" stroke-width="2"/>
+<text x="600" y="553" font-family="Arial,sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#ffffff">Match the evidence to the reviewed version</text>
+<text x="600" y="593" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#d0ddef">Check every mandatory criterion and record missing proof.</text>
+<path d="M600 622v32m-9-10 9 10 9-10" fill="none" stroke="#b3c2da" stroke-width="4" stroke-linecap="round"/>
+<rect x="66" y="667" width="1068" height="78" rx="15" fill="#ffebe9" stroke="none" stroke-width="2"/>
+<text x="91" y="716" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#132743">A mandatory violation is confirmed</text>
+<text x="1105" y="716" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#a93029">FAIL</text>
+<rect x="66" y="759" width="1068" height="78" rx="15" fill="#fff3d9" stroke="none" stroke-width="2"/>
+<text x="91" y="808" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#132743">No blocker is confirmed, but mandatory proof is missing</text>
+<text x="1105" y="808" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#8a5100">UNVERIFIED</text>
+<rect x="66" y="851" width="1068" height="78" rx="15" fill="#daf5ee" stroke="none" stroke-width="2"/>
+<text x="91" y="900" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#132743">All applicable mandatory checks are verified</text>
+<text x="1105" y="900" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#007464">PASS</text>
+<text x="600" y="995" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#41556d">Invalid input or output produces an error. Only a validated review can carry a verdict.</text>
+</svg>

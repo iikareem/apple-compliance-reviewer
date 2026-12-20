@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img"><title>How the reviewer fits together</title><desc>One read-only reviewer uses a shared Skill before and after implementation.</desc>
+<rect x="0" y="0" width="1200" height="1040" rx="0" fill="#f3f6fb" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="180" rx="0" fill="#102541" stroke="none" stroke-width="2"/>
+<text x="60" y="50" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#80e6ce">APPLE COMPLIANCE REVIEWER</text>
+<text x="1140" y="50" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="end" fill="#cbd9ef">REACT NATIVE   /   iOS</text>
+<text x="58" y="109" font-family="Arial,sans-serif" font-size="49" font-weight="700" text-anchor="start" fill="#ffffff">How the reviewer fits together</text>
+<text x="60" y="151" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="start" fill="#d0ddef">One read-only reviewer uses a shared Skill before and after implementation.</text>
+<path d="M600 574 C435 574 600 321 435 321" fill="none" stroke="#284bba" stroke-width="5" stroke-linecap="round"/>
+<rect x="44" y="229" width="391" height="184" rx="22" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<circle cx="73" cy="264" r="7" fill="#284bba"/>
+<text x="92" y="273" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#284bba">Development agent</text>
+<text x="68" y="328" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Plans, implements and tests.</text>
+<text x="68" y="363" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Fixes confirmed blockers.</text>
+<circle cx="435" cy="321" r="8" fill="#284bba"/>
+<path d="M600 574 C435 574 600 573 435 573" fill="none" stroke="#7042ad" stroke-width="5" stroke-linecap="round"/>
+<rect x="44" y="481" width="391" height="184" rx="22" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<circle cx="73" cy="516" r="7" fill="#7042ad"/>
+<text x="92" y="525" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#7042ad">Review modes</text>
+<text x="68" y="580" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">PRE_REVIEW plans checks.</text>
+<text x="68" y="615" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">POST_REVIEW verifies them.</text>
+<circle cx="435" cy="573" r="8" fill="#7042ad"/>
+<path d="M600 574 C435 574 600 825 435 825" fill="none" stroke="#007464" stroke-width="5" stroke-linecap="round"/>
+<rect x="44" y="733" width="391" height="184" rx="22" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<circle cx="73" cy="768" r="7" fill="#007464"/>
+<text x="92" y="777" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#007464">JSON contracts</text>
+<text x="68" y="832" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Validate the request first.</text>
+<text x="68" y="867" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Check the report before use.</text>
+<circle cx="435" cy="825" r="8" fill="#007464"/>
+<path d="M600 574 C765 574 600 321 765 321" fill="none" stroke="#007464" stroke-width="5" stroke-linecap="round"/>
+<rect x="765" y="229" width="391" height="184" rx="22" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<circle cx="794" cy="264" r="7" fill="#007464"/>
+<text x="813" y="273" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#007464">Project discovery</text>
+<text x="789" y="328" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Scan each snapshot once.</text>
+<text x="789" y="363" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Trace the affected code paths.</text>
+<circle cx="765" cy="321" r="8" fill="#007464"/>
+<path d="M600 574 C765 574 600 573 765 573" fill="none" stroke="#284bba" stroke-width="5" stroke-linecap="round"/>
+<rect x="765" y="481" width="391" height="184" rx="22" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<circle cx="794" cy="516" r="7" fill="#284bba"/>
+<text x="813" y="525" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#284bba">Shared references</text>
+<text x="789" y="580" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Select relevant guides.</text>
+<text x="789" y="615" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Recheck official Apple sources.</text>
+<circle cx="765" cy="573" r="8" fill="#284bba"/>
+<path d="M600 574 C765 574 600 825 765 825" fill="none" stroke="#7042ad" stroke-width="5" stroke-linecap="round"/>
+<rect x="765" y="733" width="391" height="184" rx="22" fill="#ffffff" stroke="#d5dfed" stroke-width="2"/>
+<circle cx="794" cy="768" r="7" fill="#7042ad"/>
+<text x="813" y="777" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#7042ad">Evidence and results</text>
+<text x="789" y="832" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Compare code, builds and tests.</text>
+<text x="789" y="867" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#41556d">Report findings and gaps.</text>
+<circle cx="765" cy="825" r="8" fill="#7042ad"/>
+<rect x="477" y="447" width="246" height="254" rx="58" fill="#102541" stroke="none" stroke-width="2"/>
+<path d="M600 479l28 12v20q0 20-28 36-28-16-28-36v-20Z M588 510l9 9 16-18" fill="none" stroke="#80e6ce" stroke-width="4" stroke-linecap="round"/>
+<text x="600" y="591" font-family="Arial,sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#ffffff">Reviewer</text>
+<text x="600" y="628" font-family="Menlo,Consolas,monospace" font-size="23" font-weight="700" text-anchor="middle" fill="#80e6ce">SKILL.md</text>
+<text x="600" y="666" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#d0ddef">Read-only</text>
+<text x="600" y="995" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#41556d">The development agent owns the changes. The reviewer checks the evidence.</text>
+</svg>

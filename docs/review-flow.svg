@@ -73,6 +73,5 @@
   <text x="976" y="842" class="body">Required checks passed.</text>
   <text x="976" y="881" class="code green">Close this review</text>
 </g>
-<text x="600" y="965" class="body" text-anchor="middle">A pass covers the reviewed scope. App Store approval is still up to Apple.</text>
-<text x="600" y="1007" text-anchor="middle" class="code blue">github.com/iikareem/apple-compliance-reviewer</text>
+<text x="600" y="983" class="body" text-anchor="middle">A pass covers the reviewed scope. App Store approval is still up to Apple.</text>
 </svg>

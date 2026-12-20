@@ -18,6 +18,10 @@ benchmarks/recorded/cursor.json
 benchmarks/recorded/host.json
 benchmarks/recorded/request.json
 benchmarks/score.py
+docs/evidence-map.svg
+docs/mind-map.svg
+docs/progressive-disclosure.svg
+docs/reference-map.svg
 docs/review-flow.svg
 examples/camera/README.md
 examples/camera/answers.md

@@ -30,7 +30,15 @@ Each check requires evidence such as built artifacts, source files or test resul
 
 ![React Native iOS review flow from PRE_REVIEW through implementation and POST_REVIEW to PASS, FAIL or UNVERIFIED](docs/review-flow.svg)
 
-[Download the PNG for your team](https://raw.githubusercontent.com/iikareem/apple-compliance-reviewer/main/docs/review-flow.png) · [Editable SVG](docs/review-flow.svg)
+### Visual guide
+
+| Diagram | What it explains |
+|---|---|
+| [Mind map](docs/mind-map.svg) | How the developer, reviewer, contracts and evidence fit together |
+| [Review workflow](docs/review-flow.svg) | Who plans, builds, verifies and resolves a finding |
+| [Progressive disclosure](docs/progressive-disclosure.svg) | How a profile photo review loads only the guides it needs |
+| [Reference map](docs/reference-map.svg) | Which of the nine guides and scripts apply to a feature |
+| [Evidence and verdicts](docs/evidence-map.svg) | How source code, builds and device observations support a decision |
 
 <details>
 <summary>Read the workflow as text</summary>
