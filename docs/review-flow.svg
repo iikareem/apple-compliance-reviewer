@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040" role="img" aria-labelledby="title description">
+<title id="title">Apple Compliance Reviewer workflow</title>
+<desc id="description">The read-only reviewer plans the checks before coding. The development agent implements and tests the feature. The reviewer verifies the code and evidence. Fix blockers or supply missing evidence and repeat the post-review. A pass closes the reviewed scope.</desc>
+<defs>
+  <style>
+    text {font-family:Inter,Arial,sans-serif;fill:#132743}
+    .headline {font-size:50px;font-weight:700;letter-spacing:-1.6px}
+    .label {font-size:18px;letter-spacing:1.6px;font-weight:700}
+    .heading {font-size:31px;font-weight:700;letter-spacing:-.5px}
+    .body {font-size:23px;fill:#41556d}
+    .code {font-family:Menlo,Consolas,monospace;font-size:21px;font-weight:700}
+    .white {fill:#fff}
+    .blue {fill:#284bba}
+    .green {fill:#007464}
+    .line {stroke:#758aa6;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .icon {stroke:currentColor;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <g id="arrow" class="line"><path d="M0 0v29m-8-8 8 8 8-8"/></g>
+  <g id="check" class="icon"><path d="m-10 0 7 7 14-15"/></g>
+</defs>
+<path fill="#f3f6fb" d="M0 0h1200v1040H0z"/>
+<path fill="#102541" d="M0 0h1200v182H0z"/>
+<g transform="translate(97 91)" class="icon" color="#6de5c4">
+  <path d="M0-40 34-27v24Q34 24 0 43Q-34 24-34-3v-24Z"/>
+  <use href="#check" transform="scale(1.55)"/>
+</g>
+<text x="166" y="57" class="label" style="fill:#80e6ce">REACT NATIVE  /  iOS</text>
+<text x="164" y="116" class="headline white">Apple Compliance Reviewer</text>
+<text x="166" y="151" class="body" style="fill:#d0ddef">How the development agent and read-only reviewer work together</text>
+
+<g transform="translate(64 217)">
+  <rect width="1072" height="134" rx="22" fill="#fff" stroke="#ccd9ef" stroke-width="2"/>
+  <rect x="26" y="27" width="80" height="80" rx="22" fill="#eaf0ff"/>
+  <g transform="translate(66 67)" class="icon" color="#284bba">
+    <rect x="-17" y="-20" width="34" height="43" rx="5"/><rect x="-8" y="-24" width="16" height="9" rx="3" fill="#eaf0ff"/><use href="#check" transform="translate(0 5) scale(.85)"/>
+  </g>
+  <text x="136" y="38" class="label blue">01  /  REVIEWER</text>
+  <text x="135" y="78" class="heading">Plan the checks</text>
+  <text x="136" y="111" class="body">Turn applicable Apple rules into acceptance criteria and tests.</text>
+  <text x="1035" y="46" text-anchor="end" class="code blue">PRE_REVIEW</text>
+</g>
+<use href="#arrow" x="600" y="356"/>
+<g transform="translate(64 391)">
+  <rect width="1072" height="134" rx="22" fill="#fff" stroke="#bddfd9" stroke-width="2"/>
+  <rect x="26" y="27" width="80" height="80" rx="22" fill="#daf5ee"/>
+  <path d="m53 54-14 13 14 13m26-26 14 13-14 13m-8-33-10 40" class="icon" color="#007464"/>
+  <text x="136" y="38" class="label green">02  /  DEVELOPMENT AGENT</text>
+  <text x="135" y="78" class="heading">Build and test the feature</text>
+  <text x="136" y="111" class="body">Collect the code changes, build settings and test results for this version.</text>
+</g>
+<use href="#arrow" x="600" y="530"/>
+<g transform="translate(64 565)">
+  <rect width="1072" height="134" rx="22" fill="#fff" stroke="#ccd9ef" stroke-width="2"/>
+  <rect x="26" y="27" width="80" height="80" rx="22" fill="#eaf0ff"/>
+  <g class="icon" color="#284bba"><circle cx="61" cy="62" r="19"/><path d="m75 76 14 14"/><use href="#check" transform="translate(61 62) scale(.8)"/></g>
+  <text x="136" y="38" class="label blue">03  /  REVIEWER</text>
+  <text x="135" y="78" class="heading">Verify the evidence</text>
+  <text x="136" y="111" class="body">Check the plan against the implementation and look for missed requirements.</text>
+  <text x="1035" y="46" text-anchor="end" class="code blue">POST_REVIEW</text>
+</g>
+<path class="line" d="M600 700v25H236q-12 0-12 12v12m376-24v24m0-24h364q12 0 12 12v12M216 741l8 8 8-8m360 0 8 8 8-8m360 0 8 8 8-8"/>
+<g text-anchor="middle">
+  <rect x="48" y="757" width="352" height="161" rx="20" fill="#ffebe9" stroke="#efc5c1"/>
+  <text x="224" y="800" class="heading" style="fill:#af312a">FAIL</text>
+  <text x="224" y="842" class="body">Fix the blocker.</text>
+  <text x="224" y="881" class="code" style="fill:#af312a">Repeat POST_REVIEW</text>
+  <rect x="424" y="757" width="352" height="161" rx="20" fill="#fff3d9" stroke="#eed5a6"/>
+  <text x="600" y="800" class="heading" style="fill:#8a5100">UNVERIFIED</text>
+  <text x="600" y="842" class="body">Gather missing evidence.</text>
+  <text x="600" y="881" class="code" style="fill:#8a5100">Repeat POST_REVIEW</text>
+  <rect x="800" y="757" width="352" height="161" rx="20" fill="#daf5ee" stroke="#b2ded2"/>
+  <text x="976" y="800" class="heading green">PASS</text>
+  <text x="976" y="842" class="body">Required checks passed.</text>
+  <text x="976" y="881" class="code green">Close this review</text>
+</g>
+<text x="600" y="965" class="body" text-anchor="middle">A pass covers the reviewed scope. App Store approval is still up to Apple.</text>
+<text x="600" y="1007" text-anchor="middle" class="code blue">github.com/iikareem/apple-compliance-reviewer</text>
+</svg>

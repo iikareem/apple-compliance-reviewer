@@ -18,6 +18,7 @@ benchmarks/recorded/cursor.json
 benchmarks/recorded/host.json
 benchmarks/recorded/request.json
 benchmarks/score.py
+docs/review-flow.svg
 examples/camera/README.md
 examples/camera/answers.md
 examples/camera/loop.md

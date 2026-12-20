@@ -5,7 +5,7 @@
 ![React Native](https://img.shields.io/badge/React%20Native-iOS-61dafb.svg)
 ![Agents](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-8a2be2.svg)
 
-**Catch App Store rejection risks while your AI coding agent builds the feature, not after App Review.**
+**Check React Native iOS features for App Store rejection risks before submission.**
 
 Apple Compliance Reviewer is an open-source agent Skill and subagent for React Native iOS apps. Before coding, it turns the relevant [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and Apple documentation into acceptance criteria. After coding, it checks the implementation against those criteria and returns a structured PASS, FAIL or UNVERIFIED verdict.
 
@@ -28,6 +28,13 @@ Each check requires evidence such as built artifacts, source files or test resul
 
 ## How it works
 
+![React Native iOS review flow from PRE_REVIEW through implementation and POST_REVIEW to PASS, FAIL or UNVERIFIED](docs/review-flow.svg)
+
+[Download the PNG for your team](https://raw.githubusercontent.com/iikareem/apple-compliance-reviewer/main/docs/review-flow.png) · [Editable SVG](docs/review-flow.svg)
+
+<details>
+<summary>Read the workflow as text</summary>
+
 ```text
  Development agent                          Reviewer (read-only)
  -----------------                          --------------------
@@ -48,6 +55,8 @@ Each check requires evidence such as built artifacts, source files or test resul
       UNVERIFIED  ->  add the missing evidence, review again
       PASS        ->  done for this scope
 ```
+
+</details>
 
 `validate.py` checks every request and response. Invalid output never counts as a review.
 
